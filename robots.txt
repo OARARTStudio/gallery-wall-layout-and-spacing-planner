@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/sitemap.xml

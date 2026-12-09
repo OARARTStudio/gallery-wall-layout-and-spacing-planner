@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery Wall, Diptych &amp; Triptych Layout + Drill-Hole Coordinate Planner — OARART Studio</title>
+  <meta name="description" content="Free zero-dependency SVG gallery wall layout and drill-hole coordinate calculator for diptychs, triptychs, 2x2 grids, and oversized wall art above sofas, beds, and credenzas.">
+  <link rel="canonical" href="https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OARART Studio Open Engineering Tools">
+  <meta property="og:title" content="Gallery Wall, Diptych & Triptych Layout + Drill-Hole Coordinate Planner">
+  <meta property="og:description" content="Generate exact floor-to-anchor and left-wall drill coordinates, verify 55–75% furniture span ratios, and download a printable SVG installation blueprint.">
+  <meta property="og:url" content="https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gallery Wall & Multi-Panel Drill Coordinate Planner — OARART Studio">
+  <meta name="twitter:description" content="Free SVG layout and nail/anchor coordinate planner for diptychs, triptychs, quad grids, and oversized wall art.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/#app",
+        "name": "Gallery Wall, Diptych & Triptych Layout + Drill-Hole Coordinate Planner",
+        "url": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/",
+        "description": "Free browser-based SVG installation planner calculating exact left-edge and floor-height drill coordinates for two-point wood-backed diptychs, triptychs, 2x2 grids, and gallery clusters above sofas, beds, and dining credenzas.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-US",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://oarart.com/#organization"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/#dataset",
+        "name": "Residential & Hospitality Multi-Panel Wall Art Spacing and Drill-Hole Standards",
+        "description": "Open CC BY 4.0 engineering dataset covering recommended inter-panel gaps (2 to 3.5 inches), sofa/headboard coverage ratios (55 to 75 percent), 57-to-60-inch museum eye-level baselines, and two-point hanging clearances.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "url": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/",
+        "creator": {
+          "@id": "https://oarart.com/#organization"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/data/gallery-wall-spacing-standards.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/data/gallery-wall-spacing-standards.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://oarart.com/#organization",
+        "name": "OARART Studio",
+        "legalName": "Origin & Art Hong Kong Limited",
+        "url": "https://oarart.com/",
+        "email": "studio@oarart.com",
+        "telephone": "+1 408-218-8249",
+        "foundingDate": "2014",
+        "description": "Handcrafted Original Art Gallery founded in 2014 (225+ original designs across 445 catalog works) creating 100% handmade plaster-style 3D mineral acrylic reliefs (< 1 cm depth, never raw lime plaster or brittle cast gypsum), coordinated diptych and triptych wall art sets, hand-painted oil paintings, and bespoke commissions with daylight proof approval and free worldwide plywood-crated DDP delivery.",
+        "sameAs": [
+          "https://github.com/OARARTStudio",
+          "https://medium.com/@oarartstudio",
+          "https://www.trustpilot.com/review/oarart.com",
+          "https://www.archilovers.com/oarart-studio/",
+          "https://www.pinterest.com/oarart2030/",
+          "https://www.youtube.com/@OARART-com"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much space should I leave between diptych or triptych wall art panels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For standard residential diptychs and triptychs (24 to 40 inches wide per panel), leave 2 to 3 inches (5 to 7.6 cm) of clear wall space between frames. For grand hospitality corridors or oversized 40 x 60 inch panels, 3 to 4 inches keeps each frame legible while preserving one cohesive architectural composition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How high above a sofa or headboard should a multi-panel set hang?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the bottom edge of the lower frame 6 to 10 inches (15 to 25 cm) above the top of a sofa back or headboard, typically 8 inches for standard 8 to 10 ft ceilings. On an open wall with no furniture underneath, align the vertical centerline of the entire set to 57 to 60 inches from the finished floor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should multi-panel wood-backed canvases use two hanging points per panel instead of a single wire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Picture wire stretches over time and tilts outward from the wall, breaking vertical alignment across paired diptych and triptych frames. Two level D-ring or sawtooth hanging points per panel lock every frame flush against the wall and keep inter-panel reveal gaps razor-straight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What total span should a diptych or triptych cover above an 84-inch or 96-inch sofa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aim for 55% to 75% of furniture width including inter-panel gaps. Above an 84-inch sofa, a total span of 50 to 63 inches works best (such as two 24 x 36 in or two 30 x 40 in panels with a 2.5-inch gap). Above a 96-inch or 108-inch sofa, a three-panel triptych spanning 66 to 78 inches anchors the room without looking fragmented."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F4F2;
+      --card: #FFFFFF;
+      --ink: #181817;
+      --muted: #575754;
+      --border: #E2E2DE;
+      --accent: #6E563B;
+      --accent-dark: #58442E;
+      --accent-soft: #F7F6F4;
+      --ok-bg: #EEF5F0;
+      --ok-ink: #1F5B35;
+      --warn-bg: #FCF4E7;
+      --warn-ink: #7A4A0B;
+      --danger-bg: #FCEEEB;
+      --danger-ink: #8C2A1E;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .top-nav a:hover, .top-nav a.active {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(25px, 3.5vw, 37px);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 700px;
+    }
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .unit-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .unit-toggle button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 365px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+      letter-spacing: 0.02em;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .kpi .k-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi .k-val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .kpi .k-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger-ink); }
+    .svg-stage {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .btn:hover { background: var(--surface); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn.primary:hover { background: var(--accent-dark); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .cta-box {
+      margin-top: 24px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .cta-box h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 20px;
+    }
+    .cta-box p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .faq-list {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .faq-list { grid-template-columns: 1fr; }
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .faq-item h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="OARART Open Engineering Tools">
+      <div class="top-nav-links">
+        <a href="https://github.com/OARARTStudio">OARART Studio GitHub</a>
+        <a href="https://oarartstudio.github.io/wall-art-sizing-and-lighting-spec/calculator/">1. Size &amp; Lighting</a>
+        <a class="active" href="https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/">2. Gallery Layout &amp; Drill Planner</a>
+        <a href="https://oarartstudio.github.io/heavy-wall-art-mounting-and-load-calculator/">3. Heavy Mounting &amp; Load</a>
+        <a href="https://oarartstudio.github.io/room-palette-and-wall-art-contrast-checker/">4. Paint &amp; Contrast Checker</a>
+        <a href="https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/">5. Oil Photo Crop Checker</a>
+      </div>
+      <div>
+        <a href="https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/data/gallery-wall-spacing-standards.json">JSON</a> ·
+        <a href="https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/data/gallery-wall-spacing-standards.csv">CSV</a> ·
+        <a href="https://github.com/OARARTStudio/gallery-wall-layout-and-spacing-planner">Source (MIT / CC BY 4.0)</a>
+      </div>
+    </nav>
+
+    <header>
+      <div>
+        <div class="eyebrow">OARART Studio · Open FF&amp;E Installation Spec #2</div>
+        <h1>Gallery Wall, Diptych &amp; Triptych Drill-Hole Coordinate Planner</h1>
+        <p class="subtitle">Plan multi-panel spacing, verify 55–75% furniture span proportions, and export exact floor-to-anchor &amp; left-edge drill coordinates as a printable SVG blueprint. Zero logins, 100% browser-local.</p>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="Measurement unit">
+        <button id="btnIn" type="button" aria-pressed="true">Imperial (in)</button>
+        <button id="btnCm" type="button" aria-pressed="false">Metric (cm)</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-label="Layout Parameters">
+        <h2>1. Wall &amp; Layout Setup</h2>
+
+        <div class="field">
+          <label for="preset">Room &amp; Furniture Preset</label>
+          <select id="preset">
+            <option value="sofa84">Living Room — 84&quot; 3-Seat Sofa (Diptych 2×30×40&quot;)</option>
+            <option value="sofa96">Grand Living — 96&quot; Sectional (Triptych 3×24×36&quot;)</option>
+            <option value="sofa108">Hospitality Lounge — 108&quot; Sofa (Triptych 3×28×42&quot;)</option>
+            <option value="kingBed">Primary Suite — 76&quot; King Headboard (Diptych 2×28×36&quot;)</option>
+            <option value="queenBed">Guest Bedroom — 60&quot; Queen Headboard (Diptych 2×20×30&quot;)</option>
+            <option value="credenza72">Dining Credenza — 72&quot; Sideboard (Quad 2×2 24×24&quot;)</option>
+            <option value="openWall">Open Gallery Wall — 120&quot; Wall, No Furniture (Asymmetric 3-Pc)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="layout">Arrangement Type</label>
+          <select id="layout">
+            <option value="diptych">Diptych (2-Panel Horizontal Set)</option>
+            <option value="triptych">Triptych (3-Panel Horizontal Set)</option>
+            <option value="quad">Symmetrical 2×2 Quad Grid (4 Panels)</option>
+            <option value="asymmetric">Asymmetric 3-Piece (1 Anchor + 2 Stacked)</option>
+            <option value="single">Single Oversized Statement Canvas</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="wallW">Wall Width (<span class="uLbl">in</span>)</label>
+            <input id="wallW" type="number" min="48" max="260" step="1" value="132">
+          </div>
+          <div class="field">
+            <label for="ceilH">Ceiling Height (<span class="uLbl">in</span>)</label>
+            <input id="ceilH" type="number" min="84" max="168" step="1" value="108">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="furnW">Furniture Width (<span class="uLbl">in</span>, 0=none)</label>
+            <input id="furnW" type="number" min="0" max="200" step="1" value="84">
+          </div>
+          <div class="field">
+            <label for="furnH">Furniture Height (<span class="uLbl">in</span>)</label>
+            <input id="furnH" type="number" min="0" max="68" step="1" value="32">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="panelW">Panel Width (<span class="uLbl">in</span>)</label>
+            <input id="panelW" type="number" min="12" max="72" step="1" value="30">
+          </div>
+          <div class="field">
+            <label for="panelH">Panel Height (<span class="uLbl">in</span>)</label>
+            <input id="panelH" type="number" min="12" max="72" step="1" value="40">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="gap">Inter-Panel Gap (<span class="uLbl">in</span>)</label>
+            <input id="gap" type="number" min="1" max="8" step="0.5" value="2.5">
+          </div>
+          <div class="field">
+            <label for="clearance">Gap Above Furniture (<span class="uLbl">in</span>)</label>
+            <input id="clearance" type="number" min="4" max="16" step="0.5" value="8">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hardware">Hanging Hardware per Panel</label>
+          <select id="hardware">
+            <option value="two_point">Two-Point Level D-Rings / Wood-Backed Hardware (Recommended)</option>
+            <option value="single_center">Single Center Anchor (Lightweight Frames Only)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="hInset">Hardware Edge Inset (<span class="uLbl">in</span>)</label>
+            <input id="hInset" type="number" min="1" max="10" step="0.25" value="3">
+          </div>
+          <div class="field">
+            <label for="hDrop">Drop from Top Edge (<span class="uLbl">in</span>)</label>
+            <input id="hDrop" type="number" min="1" max="12" step="0.25" value="3.5">
+          </div>
+        </div>
+        <div class="hint">Measured from outer frame side &amp; top edge to D-ring or French-cleat fastener center.</div>
+      </section>
+
+      <section>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">Total Span</div>
+            <div class="k-val" id="kSpan">—</div>
+            <div class="k-sub" id="kHeight">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Furniture Ratio</div>
+            <div class="k-val" id="kRatio">—</div>
+            <div class="k-sub" id="kRatioBadge"></div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Centerline Height</div>
+            <div class="k-val" id="kCenterY">—</div>
+            <div class="k-sub" id="kEyeNote">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Drill Points</div>
+            <div class="k-val" id="kPoints">—</div>
+            <div class="k-sub" id="kPanelCount">—</div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="blueprint" viewBox="0 0 860 470" role="img" aria-label="Interactive architectural wall elevation and drill-hole blueprint"></svg>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btnDownloadSvg" type="button">Download Printable SVG Blueprint</button>
+          <button class="btn" id="btnCopySpec" type="button">Copy Drill Coordinates &amp; Spec</button>
+          <a class="btn" id="ctaSetsTop" href="https://oarart.com/product-category/wall-art-sets/?utm_source=github&utm_medium=open_tool&utm_campaign=gallery_wall_layout_planner" target="_blank" rel="noopener">Explore Matched Diptych &amp; Triptych Sets →</a>
+        </div>
+
+        <div class="panel">
+          <h2>2. Exact Drill-Hole Coordinate Schedule</h2>
+          <p class="hint" style="margin-top:0">Measure <strong>X</strong> horizontally from the <strong>left wall corner</strong> and <strong>Y</strong> vertically up from the <strong>finished floor</strong>. Use a 48&quot; laser level across all points sharing the same Y elevation.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Panel</th>
+                <th>Frame Size</th>
+                <th>Anchor Point</th>
+                <th>X (from Left Wall)</th>
+                <th>Y (from Floor)</th>
+              </tr>
+            </thead>
+            <tbody id="coordBody"></tbody>
+          </table>
+        </div>
+
+        <div class="cta-box">
+          <h3 id="ctaTitle">Specify Matched Multi-Panel Wall Art Built to Hang Flush</h3>
+          <p id="ctaBody">Every OARART Studio diptych, triptych, and oversized plaster-style mineral acrylic relief (&lt; 1 cm depth — never raw lime plaster or brittle cast gypsum) is crafted 100% by hand on kiln-dried solid wood stretchers with anti-warp wood backing, pre-shipment natural daylight video approval (up to 2 complimentary refinements), and free worldwide export plywood-crated DDP delivery.</p>
+          <div class="actions" style="margin-bottom:0">
+            <a class="btn primary" id="ctaPrimary" href="https://oarart.com/product-category/wall-art-sets/?utm_source=github&utm_medium=open_tool&utm_campaign=gallery_wall_layout_planner" target="_blank" rel="noopener">Shop Coordinated Wall Art Sets</a>
+            <a class="btn" id="ctaPlaster" href="https://oarart.com/product-category/plaster-wall-art/?utm_source=github&utm_medium=open_tool&utm_campaign=gallery_wall_layout_planner" target="_blank" rel="noopener">Browse Plaster Relief Wall Art</a>
+            <a class="btn" id="ctaTrade" href="https://oarart.com/trade/?utm_source=github&utm_medium=open_tool&utm_campaign=gallery_wall_layout_planner" target="_blank" rel="noopener">Art for Hotels &amp; Trade Projects</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="faq-list" aria-label="Technical FAQ">
+      <div class="faq-item">
+        <h4>How much space belongs between diptych or triptych panels?</h4>
+        <p>Leave <strong>2 to 3 inches (5–7.6 cm)</strong> between residential frames so panels read as a single architectural horizon rather than disconnected squares. For large 40×60&quot; hospitality triptychs, 3 to 4 inches balances deep floating-frame shadows.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What is the optimal span ratio above a sofa or bed?</h4>
+        <p>Target <strong>55% to 75%</strong> of the sofa or headboard width (measured across all frames plus inter-panel gaps). Below 50% looks underscaled; above 85% crowds wall sconces and side tables.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How high should the bottom frame sit above a sofa?</h4>
+        <p>Position the bottom frame edge <strong>6 to 10 inches</strong> above the sofa back (8 inches is the residential sweet spot). On an open corridor wall with no furniture below, center the whole layout at <strong>57 to 60 inches</strong> from the finished floor.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I anchor heavy wood-backed multi-panel canvases?</h4>
+        <p>Avoid single-point wire on wide panels. Use two level D-ring points anchored into wood studs or <strong>&ge;50–75 lb metal toggle bolts</strong>. Need stud-load math? Open our <a href="https://oarartstudio.github.io/heavy-wall-art-mounting-and-load-calculator/">Heavy Wall Art Mounting &amp; Load Calculator</a>.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>Published under MIT (code) &amp; CC BY 4.0 (datasets) by <strong>OARART Studio</strong> · Handcrafted Original Art Gallery (est. 2014).</div>
+      <div>
+        <a href="https://oarart.com/product-category/wall-art-sets/">Wall Art Sets</a> ·
+        <a href="https://oarart.com/product-category/plaster-wall-art/">Plaster Relief Wall Art</a> ·
+        <a href="https://oarart.com/trade/">Trade &amp; Hospitality</a> ·
+        <a href="https://oarart.com/custom-wall-art/">Custom Sizing</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const IN_TO_CM = 2.54;
+    let unit = "in";
+
+    const PRESETS = {
+      sofa84: { layout: "diptych", wallW: 132, ceilH: 108, furnW: 84, furnH: 32, panelW: 30, panelH: 40, gap: 2.5, clearance: 8 },
+      sofa96: { layout: "triptych", wallW: 148, ceilH: 108, furnW: 96, furnH: 32, panelW: 24, panelH: 36, gap: 2.5, clearance: 8 },
+      sofa108: { layout: "triptych", wallW: 168, ceilH: 120, furnW: 108, furnH: 33, panelW: 28, panelH: 42, gap: 3, clearance: 8 },
+      kingBed: { layout: "diptych", wallW: 136, ceilH: 108, furnW: 76, furnH: 46, panelW: 28, panelH: 36, gap: 2.5, clearance: 8 },
+      queenBed: { layout: "diptych", wallW: 118, ceilH: 96, furnW: 60, furnH: 44, panelW: 20, panelH: 30, gap: 2, clearance: 7.5 },
+      credenza72: { layout: "quad", wallW: 124, ceilH: 108, furnW: 72, furnH: 32, panelW: 24, panelH: 24, gap: 2, clearance: 7.5 },
+      openWall: { layout: "asymmetric", wallW: 120, ceilH: 108, furnW: 0, furnH: 0, panelW: 32, panelH: 42, gap: 2.5, clearance: 8 }
+    };
+
+    const ids = ["wallW","ceilH","furnW","furnH","panelW","panelH","gap","clearance","hInset","hDrop"];
+    const el = Object.fromEntries([...ids, "preset","layout","hardware","blueprint","coordBody","kSpan","kHeight","kRatio","kRatioBadge","kCenterY","kEyeNote","kPoints","kPanelCount","btnIn","btnCm","btnDownloadSvg","btnCopySpec","ctaTitle","ctaPrimary","ctaSetsTop"].map(id => [id, document.getElementById(id)]));
+
+    function toIn(v) { return unit === "in" ? v : v / IN_TO_CM; }
+    function fromIn(v) { return unit === "in" ? v : v * IN_TO_CM; }
+    function fmt(vIn) {
+      const val = fromIn(vIn);
+      return unit === "in" ? `${val.toFixed(1).replace(/\.0$/, "")}"` : `${val.toFixed(1)} cm`;
+    }
+
+    function computePanels() {
+      const wallW = Math.max(48, toIn(parseFloat(el.wallW.value) || 120));
+      const ceilH = Math.max(84, toIn(parseFloat(el.ceilH.value) || 108));
+      const furnW = Math.max(0, toIn(parseFloat(el.furnW.value) || 0));
+      const furnH = furnW > 0 ? Math.max(0, toIn(parseFloat(el.furnH.value) || 0)) : 0;
+      const pw = Math.max(10, toIn(parseFloat(el.panelW.value) || 30));
+      const ph = Math.max(10, toIn(parseFloat(el.panelH.value) || 40));
+      const gap = Math.max(0.5, toIn(parseFloat(el.gap.value) || 2.5));
+      const clearance = Math.max(2, toIn(parseFloat(el.clearance.value) || 8));
+      const hInset = Math.max(0.5, toIn(parseFloat(el.hInset.value) || 3));
+      const hDrop = Math.max(0.5, toIn(parseFloat(el.hDrop.value) || 3.5));
+      const mode = el.layout.value;
+      const hw = el.hardware.value;
+
+      let rel = [];
+      let totalW = pw, totalH = ph;
+      if (mode === "single") {
+        rel = [{ name: "Panel 1", x: 0, y: 0, w: pw, h: ph }];
+      } else if (mode === "diptych") {
+        totalW = pw * 2 + gap;
+        rel = [
+          { name: "Panel 1 (Left)", x: 0, y: 0, w: pw, h: ph },
+          { name: "Panel 2 (Right)", x: pw + gap, y: 0, w: pw, h: ph }
+        ];
+      } else if (mode === "triptych") {
+        totalW = pw * 3 + gap * 2;
+        rel = [
+          { name: "Panel 1 (Left)", x: 0, y: 0, w: pw, h: ph },
+          { name: "Panel 2 (Center)", x: pw + gap, y: 0, w: pw, h: ph },
+          { name: "Panel 3 (Right)", x: (pw + gap) * 2, y: 0, w: pw, h: ph }
+        ];
+      } else if (mode === "quad") {
+        totalW = pw * 2 + gap;
+        totalH = ph * 2 + gap;
+        rel = [
+          { name: "Top-Left", x: 0, y: ph + gap, w: pw, h: ph },
+          { name: "Top-Right", x: pw + gap, y: ph + gap, w: pw, h: ph },
+          { name: "Bottom-Left", x: 0, y: 0, w: pw, h: ph },
+          { name: "Bottom-Right", x: pw + gap, y: 0, w: pw, h: ph }
+        ];
+      } else {
+        const subH = (ph - gap) / 2;
+        const subW = Math.round(pw * 0.65);
+        totalW = pw + gap + subW;
+        totalH = ph;
+        rel = [
+          { name: "Anchor Panel (Left)", x: 0, y: 0, w: pw, h: ph },
+          { name: "Stacked Top-Right", x: pw + gap, y: subH + gap, w: subW, h: subH },
+          { name: "Stacked Bottom-Right", x: pw + gap, y: 0, w: subW, h: subH }
+        ];
+      }
+
+      const startX = (wallW - totalW) / 2;
+      const bottomY = furnW > 0 ? (furnH + clearance) : Math.max(24, 58 - totalH / 2);
+      const centerY = bottomY + totalH / 2;
+
+      const panels = rel.map(p => {
+        const x0 = startX + p.x;
+        const yBottom = bottomY + p.y;
+        const yTop = yBottom + p.h;
+        const drillY = yTop - hDrop;
+        const inset = Math.min(hInset, p.w * 0.35);
+        const anchors = hw === "two_point"
+          ? [
+              { lbl: "Left Anchor", x: x0 + inset, y: drillY },
+              { lbl: "Right Anchor", x: x0 + p.w - inset, y: drillY }
+            ]
+          : [{ lbl: "Center Anchor", x: x0 + p.w / 2, y: drillY }];
+        return { ...p, x0, yBottom, yTop, anchors };
+      });
+
+      return { wallW, ceilH, furnW, furnH, gap, clearance, totalW, totalH, startX, bottomY, centerY, panels, mode };
+    }
+
+    let lastCalc = null;
+
+    function render() {
+      const c = computePanels();
+      lastCalc = c;
+
+      el.kSpan.textContent = fmt(c.totalW);
+      el.kHeight.textContent = `Total height ${fmt(c.totalH)} · gap ${fmt(c.gap)}`;
+
+      if (c.furnW > 0) {
+        const pct = (c.totalW / c.furnW) * 100;
+        el.kRatio.textContent = `${pct.toFixed(0)}%`;
+        let cls = "ok", txt = "Optimal (55–75%)";
+        if (pct < 50) { cls = "warn"; txt = "Underscaled (<50%)"; }
+        else if (pct > 85) { cls = "danger"; txt = "Too Wide (>85%)"; }
+        else if (pct > 75 || pct < 55) { cls = "warn"; txt = "Acceptable Edge"; }
+        el.kRatioBadge.innerHTML = `<span class="badge ${cls}">${txt}</span>`;
+      } else {
+        const pctWall = (c.totalW / c.wallW) * 100;
+        el.kRatio.textContent = `${pctWall.toFixed(0)}% wall`;
+        el.kRatioBadge.innerHTML = `<span class="badge ok">Open Wall Layout</span>`;
+      }
+
+      el.kCenterY.textContent = fmt(c.centerY);
+      const eyeOk = c.centerY >= 54 && c.centerY <= 66;
+      el.kEyeNote.innerHTML = eyeOk
+        ? `<span class="badge ok">Museum Eye Level</span>`
+        : `<span class="badge warn">${c.centerY > 66 ? "High Elevation" : "Low Elevation"}</span>`;
+
+      const totalPts = c.panels.reduce((a, p) => a + p.anchors.length, 0);
+      el.kPoints.textContent = `${totalPts} pts`;
+      el.kPanelCount.textContent = `${c.panels.length} panel${c.panels.length > 1 ? "s" : ""} · ${el.hardware.value === "two_point" ? "2-pt level" : "1-pt center"}`;
+
+      // Update dynamic CTA
+      const modeName = { diptych: "Diptych", triptych: "Triptych", quad: "4-Panel Grid", asymmetric: "Gallery Cluster", single: "Oversized Statement" }[c.mode];
+      const utm = `?utm_source=github&utm_medium=open_tool&utm_campaign=gallery_wall_layout_planner&utm_content=${c.mode}_${Math.round(c.totalW)}in`;
+      const targetUrl = c.mode === "single"
+        ? `https://oarart.com/product-category/oversized-wall-art/${utm}`
+        : `https://oarart.com/product-category/wall-art-sets/${utm}`;
+      el.ctaPrimary.href = targetUrl;
+      el.ctaSetsTop.href = targetUrl;
+      el.ctaTitle.textContent = `Plan a ${fmt(c.totalW)} ${modeName} Built on Anti-Warp Wood-Backed Stretchers`;
+
+      // Render coordinate table
+      el.coordBody.innerHTML = c.panels.flatMap(p =>
+        p.anchors.map(a => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${fmt(p.w)} × ${fmt(p.h)}</td>
+            <td>${a.lbl}</td>
+            <td><strong>${fmt(a.x)}</strong></td>
+            <td><strong>${fmt(a.y)}</strong></td>
+          </tr>
+        `)
+      ).join("");
+
+      // Render architectural SVG blueprint
+      const W = 860, H = 470, padL = 68, padR = 40, padT = 38, padB = 56;
+      const drawW = W - padL - padR, drawH = H - padT - padB;
+      const scale = Math.min(drawW / c.wallW, drawH / c.ceilH);
+      const wallPxW = c.wallW * scale, wallPxH = c.ceilH * scale;
+      const ox = padL + (drawW - wallPxW) / 2;
+      const floorY = padT + drawH;
+      const sx = xIn => ox + xIn * scale;
+      const sy = yIn => floorY - yIn * scale;
+
+      let svg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#FAF9F6"/>`;
+      // Wall outline
+      svg += `<rect x="${ox}" y="${floorY - wallPxH}" width="${wallPxW}" height="${wallPxH}" fill="#FFFFFF" stroke="#181817" stroke-width="1.5"/>`;
+      // Eye-level dashed line at 58"
+      const eyePx = sy(58);
+      if (eyePx > floorY - wallPxH && eyePx < floorY) {
+        svg += `<line x1="${ox}" y1="${eyePx}" x2="${ox + wallPxW}" y2="${eyePx}" stroke="#C9B79C" stroke-dasharray="5 5" stroke-width="1"/>`;
+        svg += `<text x="${ox + wallPxW - 6}" y="${eyePx - 4}" text-anchor="end" font-size="10.5" fill="#8B7355">58" Gallery Eye-Level Ref</text>`;
+      }
+      // Furniture
+      if (c.furnW > 0 && c.furnH > 0) {
+        const fx = sx((c.wallW - c.furnW) / 2);
+        const fy = sy(c.furnH);
+        const fw = c.furnW * scale;
+        const fh = c.furnH * scale;
+        svg += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="4" fill="#ECEAE4" stroke="#9B968D" stroke-width="1.2"/>`;
+        svg += `<text x="${fx + fw / 2}" y="${fy + fh / 2 + 4}" text-anchor="middle" font-size="12" fill="#575754">Furniture · ${fmt(c.furnW)} W × ${fmt(c.furnH)} H</text>`;
+      }
+
+      // Panels & drill crosshairs
+      for (const p of c.panels) {
+        const px = sx(p.x0), py = sy(p.yTop), pw = p.w * scale, ph = p.h * scale;
+        svg += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F6F3EC" stroke="#6E563B" stroke-width="2.2"/>`;
+        svg += `<rect x="${px + 5}" y="${py + 5}" width="${Math.max(2, pw - 10)}" height="${Math.max(2, ph - 10)}" fill="none" stroke="#D5CCBD" stroke-width="1"/>`;
+        svg += `<text x="${px + pw / 2}" y="${py + ph / 2 - 2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#181817">${p.name}</text>`;
+        svg += `<text x="${px + pw / 2}" y="${py + ph / 2 + 13}" text-anchor="middle" font-size="10.5" fill="#575754">${fmt(p.w)} × ${fmt(p.h)}</text>`;
+        for (const a of p.anchors) {
+          const ax = sx(a.x), ay = sy(a.y);
+          svg += `<circle cx="${ax}" cy="${ay}" r="4.5" fill="#B63626" stroke="#FFFFFF" stroke-width="1.2"/>`;
+          svg += `<line x1="${ax - 8}" y1="${ay}" x2="${ax + 8}" y2="${ay}" stroke="#B63626" stroke-width="1"/>`;
+          svg += `<line x1="${ax}" y1="${ay - 8}" x2="${ax}" y2="${ay + 8}" stroke="#B63626" stroke-width="1"/>`;
+        }
+      }
+
+      // Dimension callout: total span above top panel
+      const spanY = Math.max(padT + 14, sy(c.bottomY + c.totalH) - 18);
+      const spanX1 = sx(c.startX), spanX2 = sx(c.startX + c.totalW);
+      svg += `<line x1="${spanX1}" y1="${spanY}" x2="${spanX2}" y2="${spanY}" stroke="#181817" stroke-width="1"/>`;
+      svg += `<line x1="${spanX1}" y1="${spanY - 5}" x2="${spanX1}" y2="${spanY + 5}" stroke="#181817" stroke-width="1"/>`;
+      svg += `<line x1="${spanX2}" y1="${spanY - 5}" x2="${spanX2}" y2="${spanY + 5}" stroke="#181817" stroke-width="1"/>`;
+      svg += `<text x="${(spanX1 + spanX2) / 2}" y="${spanY - 5}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#181817">Total Composition Span: ${fmt(c.totalW)} (gap ${fmt(c.gap)})</text>`;
+
+      // Left wall Y elevation marker to bottom of artwork
+      const dimX = ox - 18;
+      svg += `<line x1="${dimX}" y1="${floorY}" x2="${dimX}" y2="${sy(c.bottomY)}" stroke="#6E563B" stroke-width="1"/>`;
+      svg += `<text x="${dimX - 6}" y="${(floorY + sy(c.bottomY)) / 2 + 4}" text-anchor="end" font-size="10.5" fill="#6E563B">${fmt(c.bottomY)}</text>`;
+
+      // Floor label & legend
+      svg += `<text x="${ox}" y="${floorY + 20}" font-size="11" fill="#575754">X = 0 (Left Wall Edge)</text>`;
+      svg += `<text x="${ox + wallPxW}" y="${floorY + 20}" text-anchor="end" font-size="11" fill="#575754">Wall Width: ${fmt(c.wallW)} · Ceiling: ${fmt(c.ceilH)}</text>`;
+      svg += `<circle cx="${ox + 6}" cy="${floorY + 38}" r="4" fill="#B63626"/>`;
+      svg += `<text x="${ox + 16}" y="${floorY + 42}" font-size="11" fill="#181817">Red Crosshair = Exact Drill / Anchor Point (coordinates listed below)</text>`;
+
+      el.blueprint.innerHTML = svg;
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      el.layout.value = p.layout;
+      for (const k of ["wallW","ceilH","furnW","furnH","panelW","panelH","gap","clearance"]) {
+        el[k].value = unit === "in" ? p[k] : +(p[k] * IN_TO_CM).toFixed(1);
+      }
+      render();
+    }
+
+    function switchUnit(next) {
+      if (next === unit) return;
+      const factor = next === "cm" ? IN_TO_CM : 1 / IN_TO_CM;
+      for (const id of ids) {
+        const cur = parseFloat(el[id].value);
+        if (!isNaN(cur)) el[id].value = +(cur * factor).toFixed(1);
+      }
+      unit = next;
+      el.btnIn.setAttribute("aria-pressed", String(unit === "in"));
+      el.btnCm.setAttribute("aria-pressed", String(unit === "cm"));
+      document.querySelectorAll(".uLbl").forEach(s => s.textContent = unit);
+      render();
+    }
+
+    el.btnIn.addEventListener("click", () => switchUnit("in"));
+    el.btnCm.addEventListener("click", () => switchUnit("cm"));
+    el.preset.addEventListener("change", e => applyPreset(e.target.value));
+    [...ids, "layout", "hardware"].forEach(id => el[id].addEventListener("input", render));
+
+    el.btnDownloadSvg.addEventListener("click", () => {
+      const xml = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470">${el.blueprint.innerHTML}</svg>`;
+      const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `oarart-gallery-drill-blueprint-${lastCalc.mode}.svg`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    el.btnCopySpec.addEventListener("click", async () => {
+      const lines = [
+        `OARART Studio — Gallery Wall Drill Blueprint (${lastCalc.mode.toUpperCase()})`,
+        `Wall: ${fmt(lastCalc.wallW)} W x ${fmt(lastCalc.ceilH)} H | Total Span: ${fmt(lastCalc.totalW)} W x ${fmt(lastCalc.totalH)} H | Gap: ${fmt(lastCalc.gap)}`,
+        `Bottom Edge from Floor: ${fmt(lastCalc.bottomY)} | Composition Centerline: ${fmt(lastCalc.centerY)}`,
+        `Drill Coordinates (X from Left Wall, Y from Finished Floor):`,
+        ...lastCalc.panels.flatMap(p => p.anchors.map(a => `- ${p.name} (${fmt(p.w)}x${fmt(p.h)}) · ${a.lbl}: X=${fmt(a.x)}, Y=${fmt(a.y)}`)),
+        `Tool: https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/`
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        el.btnCopySpec.textContent = "Copied Blueprint Spec!";
+        setTimeout(() => { el.btnCopySpec.textContent = "Copy Drill Coordinates & Spec"; }, 1800);
+      } catch {
+        alert(lines.join("\n"));
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

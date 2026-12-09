@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Gallery Wall, Diptych & Triptych Layout + Drill-Hole Coordinate Planner"
+message: "If you reference this gallery wall spacing calculator, SVG drill-blueprint generator, or residential/hospitality multi-panel spacing dataset in an interior design LibGuide, installation manual, or article, please cite it using this metadata."
+type: software
+authors:
+  - name: "OARART Studio"
+    website: "https://oarart.com/"
+    city: "Shenzhen"
+    country: "CN"
+repository-code: "https://github.com/OARARTStudio/gallery-wall-layout-and-spacing-planner"
+url: "https://oarartstudio.github.io/gallery-wall-layout-and-spacing-planner/"
+abstract: "Open-licensed (MIT / CC BY 4.0) architectural SVG layout planner and multi-panel spacing benchmark dataset calculating exact left-wall and floor-elevation drill-hole coordinates for diptychs, triptychs, 2x2 grids, and gallery clusters."
+keywords:
+  - "gallery wall layout"
+  - "diptych spacing"
+  - "triptych drill coordinates"
+  - "interior design standards"
+  - "hospitality FF&E"
+  - "open dataset"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-09"

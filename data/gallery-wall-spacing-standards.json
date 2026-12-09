@@ -1,0 +1,102 @@
+{
+  "dataset_title": "Residential & Hospitality Multi-Panel Wall Art Spacing and Drill-Hole Standards",
+  "publisher": "OARART Studio",
+  "website": "https://oarart.com/product-category/wall-art-sets/",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "version": "1.0.0",
+  "updated": "2026-12-09",
+  "universal_rules": {
+    "museum_eye_level_center_in": [57, 60],
+    "furniture_coverage_ratio_pct": [55, 75],
+    "clearance_above_furniture_in": [6, 10],
+    "residential_inter_panel_gap_in": [2.0, 3.0],
+    "hospitality_oversized_gap_in": [3.0, 4.0],
+    "recommended_hardware": "Two-point level D-rings or French cleat per wood-backed panel (zero wire tilt)"
+  },
+  "configurations": [
+    {
+      "scenario": "84-inch 3-Seat Living Room Sofa",
+      "furniture_width_in": 84,
+      "layout_type": "diptych",
+      "panel_count": 2,
+      "panel_size_in": "30 x 40",
+      "inter_panel_gap_in": 2.5,
+      "total_span_in": 62.5,
+      "coverage_pct": 74.4,
+      "clearance_above_furniture_in": 8.0,
+      "drill_points_total": 4
+    },
+    {
+      "scenario": "96-inch Modern Sectional Sofa",
+      "furniture_width_in": 96,
+      "layout_type": "triptych",
+      "panel_count": 3,
+      "panel_size_in": "24 x 36",
+      "inter_panel_gap_in": 2.5,
+      "total_span_in": 77.0,
+      "coverage_pct": 80.2,
+      "clearance_above_furniture_in": 8.0,
+      "drill_points_total": 6
+    },
+    {
+      "scenario": "108-inch Hospitality Lounge Sofa",
+      "furniture_width_in": 108,
+      "layout_type": "triptych",
+      "panel_count": 3,
+      "panel_size_in": "28 x 42",
+      "inter_panel_gap_in": 3.0,
+      "total_span_in": 90.0,
+      "coverage_pct": 83.3,
+      "clearance_above_furniture_in": 8.5,
+      "drill_points_total": 6
+    },
+    {
+      "scenario": "76-inch King Bed Headboard",
+      "furniture_width_in": 76,
+      "layout_type": "diptych",
+      "panel_count": 2,
+      "panel_size_in": "28 x 36",
+      "inter_panel_gap_in": 2.5,
+      "total_span_in": 58.5,
+      "coverage_pct": 77.0,
+      "clearance_above_furniture_in": 8.0,
+      "drill_points_total": 4
+    },
+    {
+      "scenario": "60-inch Queen Bed Headboard",
+      "furniture_width_in": 60,
+      "layout_type": "diptych",
+      "panel_count": 2,
+      "panel_size_in": "20 x 30",
+      "inter_panel_gap_in": 2.0,
+      "total_span_in": 42.0,
+      "coverage_pct": 70.0,
+      "clearance_above_furniture_in": 7.5,
+      "drill_points_total": 4
+    },
+    {
+      "scenario": "72-inch Dining Room Credenza",
+      "furniture_width_in": 72,
+      "layout_type": "quad_2x2",
+      "panel_count": 4,
+      "panel_size_in": "24 x 24",
+      "inter_panel_gap_in": 2.0,
+      "total_span_in": 50.0,
+      "coverage_pct": 69.4,
+      "clearance_above_furniture_in": 7.5,
+      "drill_points_total": 8
+    },
+    {
+      "scenario": "120-inch Open Gallery Corridor Wall",
+      "furniture_width_in": 0,
+      "layout_type": "asymmetric_3pc",
+      "panel_count": 3,
+      "panel_size_in": "32 x 42 + 2x(21 x 19.75)",
+      "inter_panel_gap_in": 2.5,
+      "total_span_in": 55.5,
+      "coverage_pct": 46.3,
+      "clearance_above_furniture_in": 0,
+      "drill_points_total": 6
+    }
+  ]
+}
